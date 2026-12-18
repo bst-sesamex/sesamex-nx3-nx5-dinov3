@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.15)
+project(dinov3_runtime LANGUAGES CXX)
+
+include("${CMAKE_CURRENT_SOURCE_DIR}/tools/cmake/common_setup.cmake")
+
+set(BSNN_ROOT_OVERRIDE "" CACHE PATH "Optional BSNN release pack bsnn_gcc directory")
+set(RUNTIME_LIB ${BSNN_LIB})
+if(BSNN_ROOT_OVERRIDE)
+  if(NOT EXISTS "${BSNN_ROOT_OVERRIDE}/include/bsnn.h")
+    message(FATAL_ERROR "bsnn.h not found under ${BSNN_ROOT_OVERRIDE}/include")
+  endif()
+  include_directories(${BSNN_ROOT_OVERRIDE}/include)
+  find_library(BSNN_OVERRIDE_LIB NAMES bsnnrt HINTS ${BSNN_ROOT_OVERRIDE}/lib NO_DEFAULT_PATH)
+  if(NOT BSNN_OVERRIDE_LIB)
+    message(FATAL_ERROR "libbsnnrt not found under ${BSNN_ROOT_OVERRIDE}/lib")
+  endif()
+  set(RUNTIME_LIB ${BSNN_OVERRIDE_LIB})
+endif()
+
+set(NEED_LIBCXX OFF)
+if(BSNN_ROOT_OVERRIDE MATCHES "bsnn_clang")
+  set(NEED_LIBCXX ON)
+endif()
+
+add_library(dinov3_vits16 STATIC src/bsnn_model.cpp src/dinov3_vits16.cpp)
+target_include_directories(dinov3_vits16 PUBLIC src)
+target_link_libraries(dinov3_vits16 PUBLIC ${OpenCV_LIBS} ${RUNTIME_LIB} ${BSRPC_LIB} pthread dl)
+target_link_opencv_sysroot_math(dinov3_vits16)
+if(NEED_LIBCXX)
+  target_link_libraries(dinov3_vits16 PUBLIC c++ c++abi)
+endif()
+
+add_executable(dinov3_infer src/main.cpp)
+target_compile_options(dinov3_infer PRIVATE -O3 -Wall -Wextra)
+target_link_libraries(dinov3_infer PRIVATE dinov3_vits16)
+
+message(STATUS "DEVICE: ${DEVICE}")
+message(STATUS "Runtime: ${RUNTIME_LIB}")

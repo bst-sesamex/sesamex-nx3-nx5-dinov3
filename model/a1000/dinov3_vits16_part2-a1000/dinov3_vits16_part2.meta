@@ -1,0 +1,85 @@
+{
+  "name": "dinov3_vits16_part2",
+  "comp_version": "8.3.1-de1720ad",
+  "device": "A1000B0",
+  "meta_fmt_ver": 0.5,
+  "net_fw_commitid": "288cecf4",
+  "model_uid": 1839951873,
+  "has_edp_gemm": "Y",
+  "dsp_op": "Y",
+  "net_batch_size": 1,
+  "in_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "ddr_rf_mid0_ts",
+      "tensor_name": "mid0",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.015625
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "WHD",
+      "dim_len": 3,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          384,
+          201,
+          1,
+          1
+        ],
+        "pitch": [
+          384,
+          201,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "out_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "rf_211_GATHER_006_ts",
+      "tensor_name": "output0",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        6.103515625e-05
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "WHD",
+      "dim_len": 2,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          384,
+          1,
+          1,
+          1
+        ],
+        "pitch": [
+          384,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "activation": {
+    "size": 44761088
+  },
+  "weight": {
+    "size": 27624960
+  },
+  "task_num": 170,
+  "dag": {
+    "size": 3328
+  }
+}

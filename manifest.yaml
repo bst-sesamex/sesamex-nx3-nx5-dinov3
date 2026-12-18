@@ -1,0 +1,369 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-dinov3
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code and weights
+    source: facebookresearch/dinov3
+    url: https://github.com/facebookresearch/dinov3
+    license: DINOv3 License
+conversion_inputs:
+  included:
+  - path: conversion/assets/dinov3_convnext_tiny/dinov3_convnext_tiny_optimized.onnx
+    size: 111380546
+    sha256: f19a9801c80cd2958c84c61c455da1a00698bb6398be428ccb56eec5aec35797
+  - path: conversion/assets/dinov3_vits16/part1.onnx
+    size: 45102303
+    sha256: 3f044d93ea766846441b95db26e5fedbca2089c79b96c1f99bccd9110f6a3175
+  - path: conversion/assets/dinov3_vits16/part2.onnx
+    size: 43906690
+    sha256: 14093be2b043dc4d73f03621bf077bdf178db03a708e1154cebb20f0cae667b9
+  - path: conversion/assets/dinov3_vits16/part2_tokens.onnx
+    size: 43906434
+    sha256: fea48ca4dc141fa7953aa2fcd1ab1551b47ea52e0e5ae98d191c0d1cc75ff636
+  not_included: []
+tasks:
+  feature:
+  - dinov3-convnext-tiny
+  - dinov3-vits16
+  - dinov3-vits16-tokens
+models:
+  dinov3-convnext-tiny:
+    task: feature
+    chips:
+      a1000:
+        parts:
+        - package: dinov3_convnext_tiny-a1000
+          stage: null
+          path: model/a1000/dinov3_convnext_tiny-a1000
+          config: conversion/configs/a1000/dinov3_convnext_tiny-a1000/feature.yaml
+          benchmark: benchmarks/a1000/dinov3_convnext_tiny-a1000/feature.md
+          model_uid: 1420704554
+          inputs:
+          - name: input0
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 224
+            - 224
+            - 1
+          n_outputs: 1
+          size: 84631695
+          files:
+            dinov3_convnext_tiny.ModelGraph.bin: 4b57520ee042ca1a28c0b9dc00295ba59b1714927291015e30ee17de248b6836
+            dinov3_convnext_tiny.ModelGraph.bin.txt: e558911cb4909e2fc7b2183f13b174d695417b587f4fbb1a3a3187d881059df6
+            dinov3_convnext_tiny.meta: 11b7205b8c56420cb642d0a579d5c30d2e576fe3a755c4ecf1e0bc0b1a843431
+            dinov3_convnext_tiny.sdag.bin: 07f3d5e155c87789b0cb5bdee83373498e4339f115ec84f1c8994891ce98a190
+            weights.bin: 313cf8d560933e48e8a6a4981b4db803055e263777979c044c630bf37ce202fe
+          board_status: supported
+      c1200:
+        parts:
+        - package: dinov3_convnext_tiny-c1200
+          stage: null
+          path: model/c1200/dinov3_convnext_tiny-c1200
+          config: conversion/configs/c1200/dinov3_convnext_tiny-c1200/feature.yaml
+          benchmark: benchmarks/c1200/dinov3_convnext_tiny-c1200/feature.md
+          model_uid: 155808969
+          inputs:
+          - name: input0
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 224
+            - 224
+            - 1
+          n_outputs: 1
+          size: 85837388
+          files:
+            dinov3_convnext_tiny.ModelGraph.bin: 4b57520ee042ca1a28c0b9dc00295ba59b1714927291015e30ee17de248b6836
+            dinov3_convnext_tiny.ModelGraph.bin.txt: e558911cb4909e2fc7b2183f13b174d695417b587f4fbb1a3a3187d881059df6
+            dinov3_convnext_tiny.meta: 5772400b732f963b4bb1446e2afa8a9c8feea751c63bb86a479d3006d17c950a
+            dinov3_convnext_tiny.sdag.bin: f1265fc3cecc520410774460f00bbcb464ecc8b4c8e087117eda6b95fa0d1c7b
+            weights.bin: a380a67859294da3ffbd63f18f14a741d59b6f3ce77365b51961058c05032a73
+          board_status: supported
+  dinov3-vits16:
+    task: feature
+    chips:
+      a1000:
+        parts:
+        - package: dinov3_vits16_part1-a1000
+          stage: part1
+          path: model/a1000/dinov3_vits16_part1-a1000
+          config: conversion/configs/a1000/dinov3_vits16_part1-a1000/feature.yaml
+          benchmark: benchmarks/a1000/dinov3_vits16_part1-a1000/feature.md
+          model_uid: 3400833063
+          inputs:
+          - name: input0
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT16
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 224
+            - 224
+            - 1
+          n_outputs: 1
+          size: 28200841
+          files:
+            dinov3_vits16_part1.ModelGraph.bin: bc5838bf0ddec1d6183146fd35eec13bbac5f27f7a583ee48e4679490d70972e
+            dinov3_vits16_part1.ModelGraph.bin.txt: 349ae491e939373df4024aa6e51027a87ed2d810d56d5478a7505589fa145bfb
+            dinov3_vits16_part1.meta: 8346e7074c75c1d8a7c17830b32b4c8181a3f43d9089de2bbe7a7352535a8048
+            dinov3_vits16_part1.sdag.bin: 23094b44483e5a698581fa4de513197efe3ab27d96db98393ddcba064c7ebaa7
+            weights.bin: 25bb45331a9a6fc261175a80943e8f8bb833c77a05a6d06cbd8c606307e7161f
+          board_status: supported
+        - package: dinov3_vits16_part2-a1000
+          stage: part2
+          path: model/a1000/dinov3_vits16_part2-a1000
+          config: conversion/configs/a1000/dinov3_vits16_part2-a1000/feature.yaml
+          benchmark: benchmarks/a1000/dinov3_vits16_part2-a1000/feature.md
+          model_uid: 1839951873
+          inputs:
+          - name: mid0
+            shape:
+            - 1
+            - 1
+            - 201
+            - 384
+            dtype: INT16
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 384
+            - 201
+            - 1
+            - 1
+          n_outputs: 1
+          size: 27855410
+          files:
+            dinov3_vits16_part2.ModelGraph.bin: 3fec92dd4c2473cc83eb8e9a459ee088fbd957bc17a64bbafa31eeb5c8ebc406
+            dinov3_vits16_part2.ModelGraph.bin.txt: df9d95dbc7d5e00a8c50f62ffeecdb673ac4398151738d9305ac321665433ad0
+            dinov3_vits16_part2.meta: e74a71c3ace1f3a91b67e05a6a40b4cf3bdc5b03c43f276ffadced89c1251e4a
+            dinov3_vits16_part2.sdag.bin: 9f09904d1295434278c7fc093d2047219eca05f3fa8af3a693998d7adcd3777e
+            weights.bin: 442a1b644f7d12920626fc5f5ee84a5f31c07730431773f702aad72d83c8a89a
+          board_status: supported
+      c1200:
+        parts:
+        - package: dinov3_vits16_part1-c1200
+          stage: part1
+          path: model/c1200/dinov3_vits16_part1-c1200
+          config: conversion/configs/c1200/dinov3_vits16_part1-c1200/feature.yaml
+          benchmark: benchmarks/c1200/dinov3_vits16_part1-c1200/feature.md
+          model_uid: 1989957724
+          inputs:
+          - name: input0
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT16
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 224
+            - 224
+            - 1
+          n_outputs: 1
+          size: 27879153
+          files:
+            dinov3_vits16_part1.ModelGraph.bin: ab5f57971aa7124572ee5f09ffa6848e7079240ed3136df16614054cb6331eac
+            dinov3_vits16_part1.ModelGraph.bin.txt: 795908365346daca5d2d7fb4def4f586a698c2c9aae784566a76ba39b38fdc16
+            dinov3_vits16_part1.meta: 95ac74293a9af09e2c0e7bbb72c2d8a7f700b4783f6dc8548a51cea6fc611e9b
+            dinov3_vits16_part1.sdag.bin: f94eb1e48c0c8f07baa39bda9d41a6d1bf8d99ab48e4e033a9a96a1d3a4358f6
+            weights.bin: 364178e5250156b0714dd2ad58236ec9516f6e7d8d24b7caf58396d0041952f3
+          board_status: supported
+        - package: dinov3_vits16_part2-c1200
+          stage: part2
+          path: model/c1200/dinov3_vits16_part2-c1200
+          config: conversion/configs/c1200/dinov3_vits16_part2-c1200/feature.yaml
+          benchmark: benchmarks/c1200/dinov3_vits16_part2-c1200/feature.md
+          model_uid: 1578006567
+          inputs:
+          - name: mid0
+            shape:
+            - 1
+            - 1
+            - 201
+            - 384
+            dtype: INT16
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 384
+            - 201
+            - 1
+            - 1
+          n_outputs: 1
+          size: 27544792
+          files:
+            dinov3_vits16_part2.ModelGraph.bin: ae497c16192abab712e5a1074b1bc4d85b1aa81210b4a0195fde45213f6200db
+            dinov3_vits16_part2.ModelGraph.bin.txt: 91f3f30cda7049b076a754c36108ed179f4d57c0eed0a199667b666d6fb1483b
+            dinov3_vits16_part2.meta: c9786deeddccf7afad54fff29703b630ee1d1cd4a5ae7f40e53580d73bc0fe70
+            dinov3_vits16_part2.sdag.bin: 25c070c01384a1b89b1d79a690b073d4ac7341f6cc071f53401e76ce635cc99c
+            weights.bin: 1ce74a9aaa0b67a4217b66da56b2aefddc170710f76ee9e043a62f0f6737a3eb
+          board_status: supported
+  dinov3-vits16-tokens:
+    task: feature
+    chips:
+      a1000:
+        parts:
+        - package: dinov3_vits16_part1-a1000
+          stage: part1
+          path: model/a1000/dinov3_vits16_part1-a1000
+          config: conversion/configs/a1000/dinov3_vits16_part1-a1000/feature.yaml
+          benchmark: benchmarks/a1000/dinov3_vits16_part1-a1000/feature.md
+          model_uid: 3400833063
+          inputs:
+          - name: input0
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT16
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 224
+            - 224
+            - 1
+          n_outputs: 1
+          size: 28200841
+          files:
+            dinov3_vits16_part1.ModelGraph.bin: bc5838bf0ddec1d6183146fd35eec13bbac5f27f7a583ee48e4679490d70972e
+            dinov3_vits16_part1.ModelGraph.bin.txt: 349ae491e939373df4024aa6e51027a87ed2d810d56d5478a7505589fa145bfb
+            dinov3_vits16_part1.meta: 8346e7074c75c1d8a7c17830b32b4c8181a3f43d9089de2bbe7a7352535a8048
+            dinov3_vits16_part1.sdag.bin: 23094b44483e5a698581fa4de513197efe3ab27d96db98393ddcba064c7ebaa7
+            weights.bin: 25bb45331a9a6fc261175a80943e8f8bb833c77a05a6d06cbd8c606307e7161f
+          board_status: supported
+        - package: dinov3_vits16_part2_tokens-a1000
+          stage: part2
+          path: model/a1000/dinov3_vits16_part2_tokens-a1000
+          config: conversion/configs/a1000/dinov3_vits16_part2_tokens-a1000/feature.yaml
+          benchmark: benchmarks/a1000/dinov3_vits16_part2_tokens-a1000/feature.md
+          model_uid: 2165087090
+          inputs:
+          - name: mid0
+            shape:
+            - 1
+            - 1
+            - 201
+            - 384
+            dtype: INT16
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 384
+            - 201
+            - 1
+            - 1
+          n_outputs: 1
+          size: 27854237
+          files:
+            dinov3_vits16_part2_tokens.ModelGraph.bin: c1dc63a0e97f3c6aaad0bbd74a43f05eee7fdd1428e737f2fa661f21a8f2f5e9
+            dinov3_vits16_part2_tokens.ModelGraph.bin.txt: 7cfa95ff679806eb8ccec807de7fd0a7fe2f5758a11550c3de6fd5613d8ca88d
+            dinov3_vits16_part2_tokens.meta: 74e6e4ec4ad7d4064bb1013ec669d5f920572f11c8998b820a7ab2655d95930b
+            dinov3_vits16_part2_tokens.sdag.bin: 5f0e3d3684c6dd86291cee173c9bd7a93e8e9ee40b4fd0d765b263b6fff4fc0f
+            weights.bin: 4e279d22cef984aef056c9607dc4b27c6597cdb5e52236933f1f9a1e48ae2a9a
+          board_status: supported
+      c1200:
+        parts:
+        - package: dinov3_vits16_part1-c1200
+          stage: part1
+          path: model/c1200/dinov3_vits16_part1-c1200
+          config: conversion/configs/c1200/dinov3_vits16_part1-c1200/feature.yaml
+          benchmark: benchmarks/c1200/dinov3_vits16_part1-c1200/feature.md
+          model_uid: 1989957724
+          inputs:
+          - name: input0
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: INT16
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 224
+            - 224
+            - 1
+          n_outputs: 1
+          size: 27879153
+          files:
+            dinov3_vits16_part1.ModelGraph.bin: ab5f57971aa7124572ee5f09ffa6848e7079240ed3136df16614054cb6331eac
+            dinov3_vits16_part1.ModelGraph.bin.txt: 795908365346daca5d2d7fb4def4f586a698c2c9aae784566a76ba39b38fdc16
+            dinov3_vits16_part1.meta: 95ac74293a9af09e2c0e7bbb72c2d8a7f700b4783f6dc8548a51cea6fc611e9b
+            dinov3_vits16_part1.sdag.bin: f94eb1e48c0c8f07baa39bda9d41a6d1bf8d99ab48e4e033a9a96a1d3a4358f6
+            weights.bin: 364178e5250156b0714dd2ad58236ec9516f6e7d8d24b7caf58396d0041952f3
+          board_status: supported
+        - package: dinov3_vits16_part2_tokens-c1200
+          stage: part2
+          path: model/c1200/dinov3_vits16_part2_tokens-c1200
+          config: conversion/configs/c1200/dinov3_vits16_part2_tokens-c1200/feature.yaml
+          benchmark: benchmarks/c1200/dinov3_vits16_part2_tokens-c1200/feature.md
+          model_uid: 126701267
+          inputs:
+          - name: mid0
+            shape:
+            - 1
+            - 1
+            - 201
+            - 384
+            dtype: INT16
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 384
+            - 201
+            - 1
+            - 1
+          n_outputs: 1
+          size: 27543042
+          files:
+            dinov3_vits16_part2_tokens.ModelGraph.bin: 580966610afd85481e69e306e5c3dd94769842e19ff470837f0308e885edb47b
+            dinov3_vits16_part2_tokens.ModelGraph.bin.txt: 8303de272701bf4890660922d77e1b949e145e7167baa26e61dc0456e17e67b7
+            dinov3_vits16_part2_tokens.meta: 632c61f332af80794cf880b2c7924832794ab9f496ee785f093f4792cd89bffd
+            dinov3_vits16_part2_tokens.sdag.bin: a05d472e13087d419ae3ca345d1c3d5135e513621621f84e7ea09fd1ee69a577
+            weights.bin: 83a8748358a46b0ef09bd3807fb900f5871337c3e21dea7b4f18e75061bdfecc
+          board_status: supported
