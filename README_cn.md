@@ -2,9 +2,9 @@
 
 # DINOv3
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D08-M** 和 **NX-5000-D16-M**。
 
-自监督视觉基础表征特征提取模型 DINOv3（包含 `convnext_tiny`、`vits16` 全局 CLS 特征与 `vits16-tokens` 稠密 patch 特征，224x224 输入）。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+自监督视觉基础表征特征提取模型 DINOv3（包含 `convnext_tiny`、`vits16` 全局 CLS 特征与 `vits16-tokens` 稠密 patch 特征，224x224 输入）。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -23,7 +23,7 @@
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）折算 FPS | NX-5（C1200）折算 FPS |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D08-M (FPS) | NX-5000-D16-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `dinov3-convnext-tiny` | 视觉特征提取 | 1x3x224x224 | 1 | [20.16](benchmarks/a1000/dinov3_convnext_tiny-a1000/feature.md) | [29.32](benchmarks/c1200/dinov3_convnext_tiny-c1200/feature.md) |
 | `dinov3-vits16` | 视觉特征提取 | 1x3x224x224 | 2 | 12.15 ([1](benchmarks/a1000/dinov3_vits16_part1-a1000/feature.md) + [2](benchmarks/a1000/dinov3_vits16_part2-a1000/feature.md)) | 15.96 ([1](benchmarks/c1200/dinov3_vits16_part1-c1200/feature.md) + [2](benchmarks/c1200/dinov3_vits16_part2-c1200/feature.md)) |
@@ -33,7 +33,7 @@
 
 ## 精度
 
-| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3（A1000）INT8 | NX-5（C1200）INT8 |
+| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3000-D08-M (INT8) | NX-5000-D16-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `dinov3-convnext-tiny` | ImageNet / Stage 301 | Feature cosine | 1.000 | 0.9516 | 0.940 |
 | `dinov3-vits16` | ImageNet (58) / Stage 301 | CLS cosine | 1.000 | 0.9838 | 0.902 |
@@ -43,14 +43,14 @@
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `dinov3-convnext-tiny` | `dinov3_convnext_tiny-a1000` | 80.7 MiB | [1](conversion/configs/a1000/dinov3_convnext_tiny-a1000/feature.yaml) | [1](benchmarks/a1000/dinov3_convnext_tiny-a1000/feature.md) |
-| C1200 | `dinov3-convnext-tiny` | `dinov3_convnext_tiny-c1200` | 81.9 MiB | [1](conversion/configs/c1200/dinov3_convnext_tiny-c1200/feature.yaml) | [1](benchmarks/c1200/dinov3_convnext_tiny-c1200/feature.md) |
-| A1000 | `dinov3-vits16` | `dinov3_vits16_part1-a1000`, `dinov3_vits16_part2-a1000` | 53.5 MiB | [1](conversion/configs/a1000/dinov3_vits16_part1-a1000/feature.yaml) [2](conversion/configs/a1000/dinov3_vits16_part2-a1000/feature.yaml) | [1](benchmarks/a1000/dinov3_vits16_part1-a1000/feature.md) [2](benchmarks/a1000/dinov3_vits16_part2-a1000/feature.md) |
-| C1200 | `dinov3-vits16` | `dinov3_vits16_part1-c1200`, `dinov3_vits16_part2-c1200` | 52.9 MiB | [1](conversion/configs/c1200/dinov3_vits16_part1-c1200/feature.yaml) [2](conversion/configs/c1200/dinov3_vits16_part2-c1200/feature.yaml) | [1](benchmarks/c1200/dinov3_vits16_part1-c1200/feature.md) [2](benchmarks/c1200/dinov3_vits16_part2-c1200/feature.md) |
-| A1000 | `dinov3-vits16-tokens` | `dinov3_vits16_part1-a1000`, `dinov3_vits16_part2_tokens-a1000` | 53.5 MiB | [1](conversion/configs/a1000/dinov3_vits16_part1-a1000/feature.yaml) [2](conversion/configs/a1000/dinov3_vits16_part2_tokens-a1000/feature.yaml) | [1](benchmarks/a1000/dinov3_vits16_part1-a1000/feature.md) [2](benchmarks/a1000/dinov3_vits16_part2_tokens-a1000/feature.md) |
-| C1200 | `dinov3-vits16-tokens` | `dinov3_vits16_part1-c1200`, `dinov3_vits16_part2_tokens-c1200` | 52.9 MiB | [1](conversion/configs/c1200/dinov3_vits16_part1-c1200/feature.yaml) [2](conversion/configs/c1200/dinov3_vits16_part2_tokens-c1200/feature.yaml) | [1](benchmarks/c1200/dinov3_vits16_part1-c1200/feature.md) [2](benchmarks/c1200/dinov3_vits16_part2_tokens-c1200/feature.md) |
+| NX-3000-D08-M | `dinov3-convnext-tiny` | `dinov3_convnext_tiny-a1000` | 80.7 MiB | [1](conversion/configs/a1000/dinov3_convnext_tiny-a1000/feature.yaml) | [1](benchmarks/a1000/dinov3_convnext_tiny-a1000/feature.md) |
+| NX-5000-D16-M | `dinov3-convnext-tiny` | `dinov3_convnext_tiny-c1200` | 81.9 MiB | [1](conversion/configs/c1200/dinov3_convnext_tiny-c1200/feature.yaml) | [1](benchmarks/c1200/dinov3_convnext_tiny-c1200/feature.md) |
+| NX-3000-D08-M | `dinov3-vits16` | `dinov3_vits16_part1-a1000`, `dinov3_vits16_part2-a1000` | 53.5 MiB | [1](conversion/configs/a1000/dinov3_vits16_part1-a1000/feature.yaml) [2](conversion/configs/a1000/dinov3_vits16_part2-a1000/feature.yaml) | [1](benchmarks/a1000/dinov3_vits16_part1-a1000/feature.md) [2](benchmarks/a1000/dinov3_vits16_part2-a1000/feature.md) |
+| NX-5000-D16-M | `dinov3-vits16` | `dinov3_vits16_part1-c1200`, `dinov3_vits16_part2-c1200` | 52.9 MiB | [1](conversion/configs/c1200/dinov3_vits16_part1-c1200/feature.yaml) [2](conversion/configs/c1200/dinov3_vits16_part2-c1200/feature.yaml) | [1](benchmarks/c1200/dinov3_vits16_part1-c1200/feature.md) [2](benchmarks/c1200/dinov3_vits16_part2-c1200/feature.md) |
+| NX-3000-D08-M | `dinov3-vits16-tokens` | `dinov3_vits16_part1-a1000`, `dinov3_vits16_part2_tokens-a1000` | 53.5 MiB | [1](conversion/configs/a1000/dinov3_vits16_part1-a1000/feature.yaml) [2](conversion/configs/a1000/dinov3_vits16_part2_tokens-a1000/feature.yaml) | [1](benchmarks/a1000/dinov3_vits16_part1-a1000/feature.md) [2](benchmarks/a1000/dinov3_vits16_part2_tokens-a1000/feature.md) |
+| NX-5000-D16-M | `dinov3-vits16-tokens` | `dinov3_vits16_part1-c1200`, `dinov3_vits16_part2_tokens-c1200` | 52.9 MiB | [1](conversion/configs/c1200/dinov3_vits16_part1-c1200/feature.yaml) [2](conversion/configs/c1200/dinov3_vits16_part2_tokens-c1200/feature.yaml) | [1](benchmarks/c1200/dinov3_vits16_part1-c1200/feature.md) [2](benchmarks/c1200/dinov3_vits16_part2_tokens-c1200/feature.md) |
 
 模型包在本仓库 `model/<芯片>/<包目录>/` 下，克隆后可直接在板端使用。执行 `sh tools/verify.sh --chip <芯片> <模型>` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -81,10 +81,10 @@ read -r -p "PyBSNN wheel path: " PYBSNN_WHEEL
 sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
-在目标板从仓库根目录执行。C++ 示例需要 CMake、C++17 编译器及 OpenCV、libbsnnrt 和 libbsrpc 开发文件。构建目录与启动脚本使用相同的芯片后缀。Kalos 上设 `CHIP=a1000`，Aura 上设 `CHIP=c1200`。命令行工具示例为 ConvNeXt Tiny，C++ 示例运行两段 ViT-S/16。
+在目标板从仓库根目录执行。C++ 示例需要 CMake、C++17 编译器及 OpenCV、libbsnnrt 和 libbsrpc 开发文件。构建目录与启动脚本使用相同的芯片后缀。NX-3000-D08-M 上设 `CHIP=a1000`，NX-5000-D16-M 上设 `CHIP=c1200`。命令行工具示例为 ConvNeXt Tiny，C++ 示例运行两段 ViT-S/16。
 
 ```bash
-# 板端，在仓库根目录执行（在 A1000 平台上使用 --chip a1000）
+# 板端，在仓库根目录执行（在 NX-3000-D08-M 平台上使用 --chip a1000）
 CHIP=c1200
 python3 tools/zoo.py list
 sh tools/verify.sh --chip "$CHIP" dinov3-convnext-tiny

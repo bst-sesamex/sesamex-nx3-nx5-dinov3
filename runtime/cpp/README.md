@@ -2,10 +2,10 @@ English | [简体中文](./README_cn.md)
 
 # DINOv3 C++ Inference (C1200)
 
-Runs two-stage DINOv3 ViT-S/16 (`part1` + `part2` / `part2_tokens`) in a single process on C1200, reading images directly with OpenCV and chaining the intermediate `mid0` buffer in memory.
+Runs two-stage DINOv3 ViT-S/16 (`part1` + `part2` / `part2_tokens`) in a single process on NX-5000-D16-M, reading images directly with OpenCV and chaining the intermediate `mid0` buffer in memory.
 
 
-Run from the repository root on C1200 with CMake, a C++17 compiler and development files for OpenCV, libbsnnrt and libbsrpc.
+Run from the repository root on NX-5000-D16-M with CMake, a C++17 compiler and development files for OpenCV, libbsnnrt and libbsrpc.
 
 ```bash
 cmake -S runtime/cpp -B runtime/cpp/build-c1200 -DCMAKE_BUILD_TYPE=Release

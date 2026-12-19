@@ -2,10 +2,10 @@
 
 # DINOv3 C++ 推理（C1200）
 
-在 C1200 板端单进程中串联运行两段式 DINOv3 ViT-S/16（`part1` + `part2` / `part2_tokens`），直接使用 OpenCV 读图并在内存中传递中间张量 `mid0`。
+在 NX-5000-D16-M 板端单进程中串联运行两段式 DINOv3 ViT-S/16（`part1` + `part2` / `part2_tokens`），直接使用 OpenCV 读图并在内存中传递中间张量 `mid0`。
 
 
-在 C1200 板端仓库根目录运行。安装 CMake、C++17 编译器和 OpenCV、libbsnnrt、libbsrpc 开发文件。
+在 NX-5000-D16-M 板端仓库根目录运行。安装 CMake、C++17 编译器和 OpenCV、libbsnnrt、libbsrpc 开发文件。
 
 ```bash
 cmake -S runtime/cpp -B runtime/cpp/build-c1200 -DCMAKE_BUILD_TYPE=Release

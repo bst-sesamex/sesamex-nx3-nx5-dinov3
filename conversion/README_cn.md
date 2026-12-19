@@ -19,15 +19,15 @@ bstnnx_run --config configs/c1200/dinov3_convnext_tiny-c1200/feature.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `dinov3_convnext_tiny-a1000` | [configs/a1000/dinov3_convnext_tiny-a1000/feature.yaml](configs/a1000/dinov3_convnext_tiny-a1000/feature.yaml) | `./assets/dinov3_convnext_tiny/dinov3_convnext_tiny_optimized.onnx` | 是 | `./calibration_npy/dinov3_convnext_tiny` |
-| C1200 | `dinov3_convnext_tiny-c1200` | [configs/c1200/dinov3_convnext_tiny-c1200/feature.yaml](configs/c1200/dinov3_convnext_tiny-c1200/feature.yaml) | `./assets/dinov3_convnext_tiny/dinov3_convnext_tiny_optimized.onnx` | 是 | `./calibration_npy/dinov3_convnext_tiny` |
-| A1000 | `dinov3_vits16_part1-a1000` | [configs/a1000/dinov3_vits16_part1-a1000/feature.yaml](configs/a1000/dinov3_vits16_part1-a1000/feature.yaml) | `./assets/dinov3_vits16/part1.onnx` | 是 | `./calibration_npy/dinov3_vits16_part1` |
-| A1000 | `dinov3_vits16_part2-a1000` | [configs/a1000/dinov3_vits16_part2-a1000/feature.yaml](configs/a1000/dinov3_vits16_part2-a1000/feature.yaml) | `./assets/dinov3_vits16/part2.onnx` | 是 | `./calibration_npy/dinov3_vits16_part2` |
-| C1200 | `dinov3_vits16_part1-c1200` | [configs/c1200/dinov3_vits16_part1-c1200/feature.yaml](configs/c1200/dinov3_vits16_part1-c1200/feature.yaml) | `./assets/dinov3_vits16/part1.onnx` | 是 | `./calibration_npy/dinov3_vits16_part1` |
-| C1200 | `dinov3_vits16_part2-c1200` | [configs/c1200/dinov3_vits16_part2-c1200/feature.yaml](configs/c1200/dinov3_vits16_part2-c1200/feature.yaml) | `./assets/dinov3_vits16/part2.onnx` | 是 | `./calibration_npy/dinov3_vits16_part2` |
-| A1000 | `dinov3_vits16_part1-a1000` | [configs/a1000/dinov3_vits16_part1-a1000/feature.yaml](configs/a1000/dinov3_vits16_part1-a1000/feature.yaml) | `./assets/dinov3_vits16/part1.onnx` | 是 | `./calibration_npy/dinov3_vits16_part1` |
-| A1000 | `dinov3_vits16_part2_tokens-a1000` | [configs/a1000/dinov3_vits16_part2_tokens-a1000/feature.yaml](configs/a1000/dinov3_vits16_part2_tokens-a1000/feature.yaml) | `./assets/dinov3_vits16/part2_tokens.onnx` | 是 | `./calibration_npy/dinov3_vits16_part2` |
-| C1200 | `dinov3_vits16_part1-c1200` | [configs/c1200/dinov3_vits16_part1-c1200/feature.yaml](configs/c1200/dinov3_vits16_part1-c1200/feature.yaml) | `./assets/dinov3_vits16/part1.onnx` | 是 | `./calibration_npy/dinov3_vits16_part1` |
-| C1200 | `dinov3_vits16_part2_tokens-c1200` | [configs/c1200/dinov3_vits16_part2_tokens-c1200/feature.yaml](configs/c1200/dinov3_vits16_part2_tokens-c1200/feature.yaml) | `./assets/dinov3_vits16/part2_tokens.onnx` | 是 | `./calibration_npy/dinov3_vits16_part2` |
+| NX-3000-D08-M | `dinov3_convnext_tiny-a1000` | [configs/a1000/dinov3_convnext_tiny-a1000/feature.yaml](configs/a1000/dinov3_convnext_tiny-a1000/feature.yaml) | `./assets/dinov3_convnext_tiny/dinov3_convnext_tiny_optimized.onnx` | 是 | `./calibration_npy/dinov3_convnext_tiny` |
+| NX-5000-D16-M | `dinov3_convnext_tiny-c1200` | [configs/c1200/dinov3_convnext_tiny-c1200/feature.yaml](configs/c1200/dinov3_convnext_tiny-c1200/feature.yaml) | `./assets/dinov3_convnext_tiny/dinov3_convnext_tiny_optimized.onnx` | 是 | `./calibration_npy/dinov3_convnext_tiny` |
+| NX-3000-D08-M | `dinov3_vits16_part1-a1000` | [configs/a1000/dinov3_vits16_part1-a1000/feature.yaml](configs/a1000/dinov3_vits16_part1-a1000/feature.yaml) | `./assets/dinov3_vits16/part1.onnx` | 是 | `./calibration_npy/dinov3_vits16_part1` |
+| NX-3000-D08-M | `dinov3_vits16_part2-a1000` | [configs/a1000/dinov3_vits16_part2-a1000/feature.yaml](configs/a1000/dinov3_vits16_part2-a1000/feature.yaml) | `./assets/dinov3_vits16/part2.onnx` | 是 | `./calibration_npy/dinov3_vits16_part2` |
+| NX-5000-D16-M | `dinov3_vits16_part1-c1200` | [configs/c1200/dinov3_vits16_part1-c1200/feature.yaml](configs/c1200/dinov3_vits16_part1-c1200/feature.yaml) | `./assets/dinov3_vits16/part1.onnx` | 是 | `./calibration_npy/dinov3_vits16_part1` |
+| NX-5000-D16-M | `dinov3_vits16_part2-c1200` | [configs/c1200/dinov3_vits16_part2-c1200/feature.yaml](configs/c1200/dinov3_vits16_part2-c1200/feature.yaml) | `./assets/dinov3_vits16/part2.onnx` | 是 | `./calibration_npy/dinov3_vits16_part2` |
+| NX-3000-D08-M | `dinov3_vits16_part1-a1000` | [configs/a1000/dinov3_vits16_part1-a1000/feature.yaml](configs/a1000/dinov3_vits16_part1-a1000/feature.yaml) | `./assets/dinov3_vits16/part1.onnx` | 是 | `./calibration_npy/dinov3_vits16_part1` |
+| NX-3000-D08-M | `dinov3_vits16_part2_tokens-a1000` | [configs/a1000/dinov3_vits16_part2_tokens-a1000/feature.yaml](configs/a1000/dinov3_vits16_part2_tokens-a1000/feature.yaml) | `./assets/dinov3_vits16/part2_tokens.onnx` | 是 | `./calibration_npy/dinov3_vits16_part2` |
+| NX-5000-D16-M | `dinov3_vits16_part1-c1200` | [configs/c1200/dinov3_vits16_part1-c1200/feature.yaml](configs/c1200/dinov3_vits16_part1-c1200/feature.yaml) | `./assets/dinov3_vits16/part1.onnx` | 是 | `./calibration_npy/dinov3_vits16_part1` |
+| NX-5000-D16-M | `dinov3_vits16_part2_tokens-c1200` | [configs/c1200/dinov3_vits16_part2_tokens-c1200/feature.yaml](configs/c1200/dinov3_vits16_part2_tokens-c1200/feature.yaml) | `./assets/dinov3_vits16/part2_tokens.onnx` | 是 | `./calibration_npy/dinov3_vits16_part2` |
